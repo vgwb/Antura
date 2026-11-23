@@ -298,7 +298,7 @@ namespace Antura.Discover
             else
             {
                 // For text lines, request next line from Yarn
-                YarnAnturaManager.I?.Runner?.RequestNextLine();
+                YarnAnturaManager.I?.Runner?.RequestNextContent();
             }
 
             coNext = null;

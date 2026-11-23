@@ -1,4 +1,5 @@
-﻿using System.Threading;
+﻿#nullable enable annotations
+using System.Threading;
 using System.Collections.Generic;
 using UnityEngine;
 using Yarn;
@@ -15,7 +16,7 @@ namespace Antura.Discover
         private bool _hasPendingOptions;
         public bool HasPendingOptions => _hasPendingOptions;
 
-        private YarnTaskCompletionSource<DialogueOption> _optionTCS;
+        private YarnTaskCompletionSource<DialogueOption?> _optionTCS;
         private CancellationTokenSource _optionCTS;
         private DialogueOption[] _currentOptions;
 
@@ -40,17 +41,26 @@ namespace Antura.Discover
             _hasPendingOptions = false;
         }
 
-        public override YarnTask OnDialogueStartedAsync()
+        public override YarnTask OnDialogueStartedAsync(CancellationToken token)
         {
+            Manager?.EmitDialogueStart();
             // Signal UI that a dialogue session started (open once)
             DiscoverNotifier.Game.OnStartDialogue.Dispatch();
             return YarnTask.CompletedTask;
         }
 
-        public override YarnTask OnDialogueCompleteAsync()
+        public override YarnTask OnDialogueCompleteAsync(CancellationToken token)
         {
             // Close the dialogue UI once at the end
             UIManager.I?.dialogues?.CloseDialogue();
+            Manager?.EmitDialogueComplete();
+            return YarnTask.CompletedTask;
+        }
+
+        public override YarnTask OnNodeEnter(string nodeName, CancellationToken token = default)
+        {
+            Manager?.EmitNodeStarted(nodeName);
+            SetCurrentNodeName(nodeName);
             return YarnTask.CompletedTask;
         }
 
@@ -79,7 +89,7 @@ namespace Antura.Discover
             // - If 'token.IsHurryUpRequested' is true, that's a hint that your view
             //   should speed up its delivery of the line, if possible (for example,
             //   by displaying text faster).
-            // - If 'token.IsNextLineRequested' is true, that's an instruction that
+            // - If 'token.IsNextContentRequested' is true, that's an instruction that
             //   your view must end its presentation of the line as fast as possible
             //   (even if that means ending the delivery early.)
             //
@@ -153,12 +163,11 @@ namespace Antura.Discover
                 //
                 // If your Dialogue View doesn't have a continue button, you can
                 // simply return from this method immediately.
-                await YarnTask.WaitUntilCanceled(token.NextLineToken).SuppressCancellationThrow();
+                await YarnTask.WaitUntilCanceled(token.NextContentToken).SuppressCancellationThrow();
             }
         }
 
-        [System.Obsolete]
-        public override async YarnTask<DialogueOption> RunOptionsAsync(DialogueOption[] dialogueOptions, CancellationToken cancellationToken)
+        public override async YarnTask<DialogueOption?> RunOptionsAsync(DialogueOption[] dialogueOptions, LineCancellationToken cancellationToken)
         {
             // Called by the Dialogue Runner to signal that options should be shown
             // to the player.
@@ -182,8 +191,13 @@ namespace Antura.Discover
             // a selection.
 
             // A completion source that represents the selected option.
-            _optionTCS = new YarnTaskCompletionSource<DialogueOption>();
-            _optionCTS = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+            if (!dialogueOptions.Any(option => option.IsAvailable))
+                return null;
+
+            _optionTCS = new YarnTaskCompletionSource<DialogueOption?>();
+            _optionCTS = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken.NextContentToken);
+            var optionTCS = _optionTCS;
+            using var cancellationRegistration = cancellationToken.NextContentToken.Register(() => optionTCS.TrySetResult(null));
             _currentOptions = dialogueOptions;
             _hasPendingOptions = true;
 
@@ -263,7 +277,7 @@ namespace Antura.Discover
             _hasPendingOptions = false;
 
             // if we are cancelled we still need to return but we don't want to have a selection, so we return no selected option
-            if (cancellationToken.IsCancellationRequested)
+            if (cancellationToken.IsNextContentRequested)
             {
                 return await DialogueRunner.NoOptionSelected;
             }

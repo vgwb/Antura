@@ -1,5 +1,4 @@
-﻿using System.Drawing;
-using DG.DeInspektor.Attributes;
+﻿using DG.DeInspektor.Attributes;
 using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;

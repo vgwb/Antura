@@ -40,9 +40,6 @@ namespace Antura.Discover
         {
             if (runner != null)
             {
-                runner.onNodeStart.AddListener(nodeName => { OnNodeStarted?.Invoke(nodeName); presenter?.SetCurrentNodeName(nodeName); });
-                runner.onDialogueStart.AddListener(() => OnDialogueStart?.Invoke());
-                runner.onDialogueComplete.AddListener(() => OnDialogueComplete?.Invoke());
                 Variables = runner.VariableStorage as AnturaYarnVariables;
 
                 //Hook Commands into Yarn
@@ -87,11 +84,11 @@ namespace Antura.Discover
 
             if (!runner.IsDialogueRunning)
             {
-                await runner.StartDialogue(nodeName);
+                await runner.RunDialogue(nodeName);
             }
             else
             {
-                runner.RequestNextLine();
+                runner.RequestNextContent();
             }
         }
 
@@ -111,7 +108,7 @@ namespace Antura.Discover
                 await runner.Stop();
             }
 
-            await runner.StartDialogue(nodeName);
+            await runner.RunDialogue(nodeName);
         }
 
         /// <summary>
@@ -137,6 +134,21 @@ namespace Antura.Discover
             }
         }
 
+        internal void EmitNodeStarted(string nodeName)
+        {
+            OnNodeStarted?.Invoke(nodeName);
+        }
+
+        internal void EmitDialogueStart()
+        {
+            OnDialogueStart?.Invoke();
+        }
+
+        internal void EmitDialogueComplete()
+        {
+            OnDialogueComplete?.Invoke();
+        }
+
         internal void EmitQuestNode(QuestNode node)
         {
             OnQuestNode?.Invoke(node);
@@ -156,15 +168,14 @@ namespace Antura.Discover
         }
 
         [YarnCommand("custom_wait")]
-        public static IEnumerator CustomWait()
+        public static YarnTask CustomWait()
         {
-            // Because this method returns IEnumerator, it's a coroutine.
-            // Yarn Spinner will wait until onComplete is called.
+            return I.WaitForCoroutine(CustomWaitCoroutine());
+        }
 
-            // Debug.Log("YarnAnturaManager: CustomWait");
-            // Wait for 1 second
+        private static IEnumerator CustomWaitCoroutine()
+        {
             yield return new WaitForSeconds(4.0f);
-
         }
         #endregion
 
@@ -239,11 +250,11 @@ namespace Antura.Discover
         #region CAMERA
 
         [YarnCommand("camera_focus")]
-        public static IEnumerator CommandCameraFocus(string cameraCode)
+        public static void CommandCameraFocus(string cameraCode)
         {
             Debug.Log("YarnAnturaManager: camera_focus");
             if (string.IsNullOrEmpty(cameraCode))
-                yield break;
+                return;
 
             var focus = ActionManager.I.FindCameraFocus(cameraCode);
             if (focus != null)
