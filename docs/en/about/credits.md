@@ -82,15 +82,17 @@ Francesco Cavallari (VGWB)
 **R&D and Production Lead**  
 [Stefano Cecere](https://github.com/StefanoCecere/) (VGWB)
 
-**Content input and validation - France**  
+**Content and validation - France**  
 Lucie Durant (AC Nantes)  
 Anne Du-Merle (AC Nantes)  
-Nadja Maillard (AC Nantes)  
+Nadja Maillard (University of Angers, France)  
 
-**Content input and validation - Poland**  
-Jan Stasieńko 
-Agnieszka Dytman   
-Maciej Śledz
+**Content and validation - Poland**  
+Jan Stasieńko (AGH University of Krakow, Poland)
+Agnieszka Dytman-Stasieńko (DSW University Ideis, Wroclaw, Poland)
+Maciej Śledź (DSW University Ideis, Wroclaw, Poland)
+Amelia Czerkawska (DSW University Ideis, Wroclaw, Poland)
+Marianna Chyła (DSW University Ideis, Wroclaw, Poland)
 
 **Marketing and communication**
 Dorota Szafko  

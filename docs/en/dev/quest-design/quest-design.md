@@ -114,11 +114,11 @@ These rules apply to every spoken line in the Yarn scripts.
 - **One cultural greeting** per quest (`Bonjour!`, `Hallo!`, `Ciao!`). After first use, switch to `Hello`.
 - **Antura** is always the cause of a problem, but also always redeemable, he is clumsy, not mean. Never make children feel bad for him or against him.
 
-### Activities and mechanics: guardrails
+### Activities and interactions: guardrails
 
-Use **at most 1–2 mechanics per quest**. Introducing a new mechanic costs the child 30–60 seconds of orientation that is time not spent learning.
+Use **at most 1–2 [Quest Mechanics](#_2-2-choose-the-quest-mechanics) per quest** (and few interaction types inside them). Introducing a new mechanic costs the child 30–60 seconds of orientation that is time not spent learning.
 
-| Mechanic | Notes |
+| Interaction | Notes |
 |---|---|
 | **Seek & find** | Big silhouettes, 5–6 items, hotspot hint pulse after ~15 s. Always a guaranteed completion path. |
 | **Sort / match** | Food groups, transport vs. places, recycle bins. Max 6 pairs. |
@@ -228,20 +228,76 @@ The location is the physical world the player explores. It must:
 
 The same 3D environment can host multiple quests (e.g., Warsaw appears across several PL quests). Check existing scenes before requesting new ones.
 
-### 2.2 Choose a Gameplay Style
+### 2.2 Choose the Quest Mechanics
 
-Pick the dominant style for the quest. Most quests combine two or three.
+First, the vocabulary. A quest is described at **four levels**, from big to small. Use these words consistently in design notes, Unity and the website.
 
-| Style | Description | Example quest |
+| Level | What it is | Where it lives | Examples |
+|---|---|---|---|
+| **Quest** | The whole 5-15 minute session | `QuestData` | FR_01 Paris |
+| **Quest Mechanic** | *What the player mainly does* in the quest (its core gameplay loop). Pick 1-2. | `QuestData.Mechanics` | Seek, Puzzle, Story |
+| **Task** | A sub-quest: one concrete objective with a clear "done" state, tracked by the task panel | `QuestTask` (scene) / `TaskData` (rewards) | collect 5 coins, reach the bridge, talk to the baker |
+| **Activity** | A self-contained mini-game launched from the script | `ActivityData` + `<<activity>>` | memory, match, jigsaw, quiz |
+
+Rule of thumb: the **Mechanic** answers "what kind of quest is this?", the **Task** answers "what do I have to do right now?", the **Activity** answers "which mini-game opens here?".
+
+#### Quest Mechanics
+
+| Mechanic | The player... | Typical tasks | Example |
+|---|---|---|---|
+| **Seek** | finds hidden or scattered objects | Collect | Items hidden at landmarks |
+| **Puzzle** | solves escape-room style puzzles: right item, right place, right order | Interact, Performance | Fix the Solar System map |
+| **Story** | follows the story: reads, listens, chooses dialogue lines | (mostly none) | Tutorial, cultural tours |
+| **Craft** | gathers resources and combines or delivers them | Collect, Interact | Baguette ingredients |
+| **Navigate** | reaches a specific place, finds the way | Reach (see below), Interact | Find your classroom |
+| **Parkour** | passes a movement challenge (always optional or with a safe route) | Performance | Roof route |
+| **Deduction** | collects clues and infers the answer | Interact, Collect | Who broke the sword? |
+| **Collaborative** | works with a second player on another device, talking live and sharing information that only one of them can see | any (each player has their own) | One player sees the map, the other the clues |
+| **Arcade / Memory** | plays reflex or memory based challenges | Performance | |
+| **Journey** | *Legacy*: use **Navigate** | | |
+
+Notes:
+- Mechanics are **tags for design, filtering and the website**; they do not change the runtime. The runtime is driven by the Yarn script, the tasks and the activities.
+- The guardrail from *Activities and interactions* applies: **at most 1-2 mechanics per quest**. If you need three, split the quest.
+- Set them in `QuestData > Gameplay > Mechanics`. They are published on the quest page as **Mechanics**.
+- **Collaborative** is a social layer: combine it with another mechanic (for example Collaborative + Puzzle). Design it around *asymmetric information*: each player holds a piece the other cannot see, so talking is the only way to progress. It needs live multiplayer, which the game does not have yet, so today it is a design tag only.
+- Adding a new mechanic means appending a value to the `QuestMechanic` enum (never renumber: values are saved in the quest assets) and adding a row to this table.
+
+#### Needs printed papers
+
+Some quests cannot be finished on the screen alone: a hints paper, a map, a decoder or a code sheet has to be **printed from the website** and used next to the device. This is a **requirement flag**, not a mechanic (it often goes with Puzzle or Collaborative).
+
+- In `QuestData > Printed material` tick **Needs Printed Papers** and set **Printable Url** to the page or PDF on the website.
+- The quest page on the website shows "Needs printed papers" with the link, so teachers can print before the lesson.
+- Design rules: the paper must be **black and white, A4, readable at low ink**; give a plain-text alternative on screen for kids who have no printer, or a skip path (see "No dead ends"); never gate the *first* minute of the quest on it; keep the printable under 1 page per quest.
+
+#### Task types
+
+A quest is usually a chain of 3-6 Tasks. Task types are the *verbs* of the quest:
+
+| Task type | The player must... | Status |
+|---|---|---|
+| **Collect** | gather N items with a given tag | implemented |
+| **Interact** | use a specific Interactable (talk, open, press) | implemented |
+| **Performance** | pass a challenge (activity, parkour section) | implemented |
+| **Reach** | arrive at a target area or point | *proposed*: today it is done with an Interact task on a trigger |
+
+The relation to mechanics: a **Seek** quest is mostly Collect tasks, a **Navigate** quest is mostly Reach/Interact tasks, a **Craft** quest chains Collect and then Interact (deliver/combine), a **Puzzle** quest chains Interact and Performance.
+
+#### Narrative patterns (how it is arranged)
+
+Independently from the mechanics, quests follow recurring *story shapes*. These are a design aid only (not stored in `QuestData`): choose the one that makes the educational content feel natural, and combine up to three.
+
+| Pattern | Description | Example quest |
 |---|---|---|
 | **Collect & Deliver** | Find scattered items and bring them to a quest-giver | FR_01 Paris (baguette ingredients) |
 | **Landmark Tour** | Visit a series of places, each with an NPC and a short task | PL_01 Warsaw (7 monuments) |
 | **Find Your Way** | Navigate a branching space to reach the correct destination | FR_02 Angers School (find your classroom) |
-| **Fix a Problem** | Someone (often Antura) caused chaos; restore order | PL_02 Wrocław Dwarves |
+| **Fix a Problem** | Someone (often Antura) caused chaos; restore order | PL_02 Wroclaw Dwarves |
 | **Discovery** | Visit stations to collect knowledge cards, usually linear | PL_07 Solar System (8 planets) |
 | **Scavenger Hunt** | Find items hidden at architectural/contextual clues | FR_05 Loire Castles (knight vs. prince outfit) |
 
-Choose the style that makes the **educational content feel natural**. The gameplay loop should force the player to encounter each teaching point, not skip it.
+The gameplay loop should force the player to encounter each teaching point, not skip it.
 
 ### 2.3 Write the Mission Statement
 
@@ -1034,7 +1090,8 @@ Use this before submitting a quest for review.
 - [ ] 3D environment pre-communicates the problem visually (environmental storytelling)
 - [ ] Progression maps to the Scene A/B/C/D skeleton
 - [ ] Total play time estimated ≤ 12–13 minutes
-- [ ] At most 2 mechanics used across the whole quest
+- [ ] If a printout is needed: flag set, printable URL live, no-printer fallback designed
+- [ ] `Mechanics` set in QuestData, at most 2 across the whole quest
 - [ ] Every activity has a graceful skip path (after 2 failed attempts)
 - [ ] Final assessment activity covers the whole quest
 - [ ] Post-quest offline activity defined (drawing, discussion, making something)
