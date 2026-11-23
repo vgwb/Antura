@@ -2,7 +2,6 @@ using UnityEngine;
 using UnityEngine.Localization;
 using System;
 using System.Collections.Generic;
-using System.Drawing;
 
 namespace Antura.Discover
 {
@@ -29,7 +28,7 @@ namespace Antura.Discover
         [Tooltip("Localized title shown to the player when this action triggers")]
         public LocalizedString Feedback;
 
-        public Image Icon;
+        public Sprite Icon;
 
         [Tooltip("Progress points to apply (can be negative)")]
         [Range(-10, 10)]
