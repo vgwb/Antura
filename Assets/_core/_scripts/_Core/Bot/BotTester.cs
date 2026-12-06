@@ -11,9 +11,6 @@ using Antura.GamesSelector;
 using Antura.Helpers;
 using Antura.Map;
 using Antura.Minigames;
-using Antura.Minigames.Balloons;
-using Antura.Minigames.Egg;
-using Antura.Minigames.FastCrowd;
 using Antura.Profile;
 using Antura.ReservedArea;
 using Antura.Rewards;
@@ -38,6 +35,9 @@ namespace Antura.Core
 
     public class BotTester : MonoBehaviour
     {
+        // game-specific bot actions, registered by minigames
+        public static readonly Dictionary<string, Func<BotTester, IEnumerator>> MiniGameBotActions = new();
+
         public static BotTester I;
 
         public BotConfig Config;
@@ -481,61 +481,13 @@ namespace Antura.Core
                     case AppScene.MiniGame:
                     {
                         var controller = FindAnyObjectByType<MiniGameController>();
-                        switch (controller.GetType().Name)
+                        var gameName = controller.GetType().Name;
+                        if (MiniGameBotActions.TryGetValue(gameName, out var botAction))
                         {
-                            case "EggGame":
-                            {
-                                var buttons = FindObjectsByType<EggButton>();
-                                if (buttons.Length > 0)
-                                {
-                                    var btn = buttons.GetRandom();
-                                    var nClicks = buttons.Length == 1 ? 10 : 1;
-                                    for (int i = 0; i < nClicks; i++)
-                                    {
-                                        Click(btn);
-                                        yield return new WaitForSeconds(0.2f);
-                                    }
-                                }
-                            }
-                            break;
-
-                            case "BalloonsGame":
-                            {
-                                var balloons = FindObjectsByType<BalloonController>();
-                                if (balloons.Length > 0)
-                                {
-                                    var chosen = balloons.GetRandom();
-                                    var nClicks = 1;
-                                    for (int i = 0; i < nClicks; i++)
-                                    {
-                                        chosen.TapAction();
-                                        yield return new WaitForSeconds(0.1f);
-                                    }
-                                }
-                            }
-                            break;
-
-                            case "FastCrowdGame":
-                            {
-                                if (GlobalUI.WidgetPopupWindow.isActiveAndEnabled)
-                                {
-                                    Click(GlobalUI.WidgetPopupWindow.ButtonGO);
-                                    yield return new WaitForSeconds(0.2f);
-                                }
-                                var lls = FindObjectsByType<StrollingLivingLetter>();
-                                if (lls.Length > 0)
-                                {
-                                    var ll = lls.GetRandom();
-                                    var drops = FindObjectsByType<DropAreaWidget>();
-                                    if (drops.Length > 0)
-                                    {
-                                        ll.DropOnArea(drops[0]);
-                                        yield return new WaitForSeconds(0.2f);
-                                    }
-                                }
-                            }
-                            break;
-
+                            yield return botAction(this);
+                        }
+                        else switch (gameName)
+                        {
                             default:
                             {
                                 // Skip the game
@@ -680,14 +632,14 @@ namespace Antura.Core
             return Click(go);
         }
 
-        private bool Click(GameObject go)
+        public bool Click(GameObject go)
         {
             if (go == null)
                 return false;
             return Click(go.transform);
         }
 
-        private bool Click(Component comp)
+        public bool Click(Component comp)
         {
             if (comp == null)
                 return false;

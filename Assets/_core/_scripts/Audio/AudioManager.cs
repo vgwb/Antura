@@ -312,9 +312,9 @@ namespace Antura.Audio
             return PlayClip(sourcePath, vocabularyEndedCallbacks, vocabularyGroup, exclusive, callback, clearPreviousCallback);
         }
 
-        public IAudioSource PlayWord(Discover.WordData data, bool exclusive = true, LanguageUse use = LanguageUse.Learning, System.Action callback = null, bool clearPreviousCallback = false)
+        public IAudioSource PlayWord(string wordId, bool exclusive = true, LanguageUse use = LanguageUse.Learning, System.Action callback = null, bool clearPreviousCallback = false)
         {
-            var sourcePath = new SourcePath(data.Id, "/Audio/Words", use);
+            var sourcePath = new SourcePath(wordId, "/Audio/Words", use);
             return PlayClip(sourcePath, vocabularyEndedCallbacks, vocabularyGroup, exclusive, callback, clearPreviousCallback);
         }
 

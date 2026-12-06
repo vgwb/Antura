@@ -168,14 +168,9 @@ namespace Antura.UI
             // DISCOVER INTEGRATION... we don't have any other method to check
             // selection here in the reserved Area :(
             Debug.Log("SwitchState profile.uuid " + (profile != null ? profile?.Uuid : "null"));
-            Debug.Log("SwitchState DiscoverAppManager exists " + (DiscoverAppManager.I != null));
             if (!string.IsNullOrEmpty(profile?.Uuid))
             {
-                if (DiscoverAppManager.I != null)
-                {
-                    DiscoverAppManager.I.InitializeFromLegacyUuid(profile?.Uuid);
-                }
-                else
+                if (DiscoverBridge.InitializeFromLegacyUuid == null || !DiscoverBridge.InitializeFromLegacyUuid(profile?.Uuid, null))
                 {
                     Debug.LogWarning("DiscoverAppManager.I is null when attempting to initialize from legacy UUID.");
                 }

@@ -9,15 +9,6 @@ using UnityEngine;
 
 namespace Antura.Discover
 {
-    public enum TalkToPlayerMode
-    {
-        Default = 0,
-        NativeOnly = 1,
-        LearningLanguageOnly = 2,
-        LearningThenNative = 3,
-        NativeThenLearning = 4
-    }
-
     [Serializable]
     public class DiscoverPlayerProfile
     {

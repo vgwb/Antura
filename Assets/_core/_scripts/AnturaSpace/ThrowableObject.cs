@@ -1,6 +1,7 @@
 using Antura.Audio;
 using Antura.Minigames;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -238,9 +239,7 @@ namespace Antura.AnturaSpace
 
             //disable collision and enabled after 0.5 sec for avoid that Antura collision shot bone away
             m_oRigidbody.GetComponentInChildren<Collider>().enabled = false;
-            StartCoroutine(Minigames.MissingLetter.Utils.LaunchDelay(0.5f,
-                delegate
-                { m_oRigidbody.GetComponentInChildren<Collider>().enabled = true; }));
+            StartCoroutine(EnableColliderDelayed(0.5f));
 
             ApplyDefaultForces();
         }
@@ -366,6 +365,13 @@ namespace Antura.AnturaSpace
         }
 
         #endregion
+
+        // avoid Antura's collision shooting the bone away
+        IEnumerator EnableColliderDelayed(float delay)
+        {
+            yield return new WaitForSeconds(delay);
+            m_oRigidbody.GetComponentInChildren<Collider>().enabled = true;
+        }
 
         [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()

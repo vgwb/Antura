@@ -134,7 +134,7 @@ namespace Antura.Minigames
             }
             configurationClassName = baseNamespaceKey + "." + configurationClassName;
 
-            var configurationClassType = Type.GetType(configurationClassName);
+            var configurationClassType = Type.GetType(configurationClassName + ", Antura.Minigames");
             if (configurationClassType == null)
             {
                 throw new Exception("Type " + configurationClassName + " not found. Are the minigame scene and Configuration class ready?");

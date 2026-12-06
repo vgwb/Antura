@@ -7,7 +7,7 @@ namespace Antura.LivingLetters.Sample
     /// Example implementation of IQuestionPack.
     /// Not to be used in actual production code.
     /// </summary>
-    class SampleQuestionPack : IQuestionPack
+    public class SampleQuestionPack : IQuestionPack
     {
         ILivingLetterData questionSentence;
         IEnumerable<ILivingLetterData> wrongAnswersSentence;

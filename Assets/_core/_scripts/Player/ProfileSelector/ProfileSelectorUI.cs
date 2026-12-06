@@ -119,11 +119,7 @@ namespace Antura.UI
             Debug.Log("ProfileSelectorUI:: SelectProfile: " + playerIconData.Uuid);
 
             // load profile in DiscoverAppManager
-            if (Discover.DiscoverAppManager.I != null)
-            {
-                var legacyProfile = AppManager.I.PlayerProfileManager.CurrentPlayer;
-                Discover.DiscoverAppManager.I.InitializeFromLegacyUuid(playerIconData.Uuid, legacyProfile);
-            }
+            DiscoverBridge.InitializeFromLegacyUuid?.Invoke(playerIconData.Uuid, AppManager.I.PlayerProfileManager.CurrentPlayer);
         }
         #endregion
 

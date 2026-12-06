@@ -5,7 +5,6 @@ using System;
 using System.Text;
 using Antura.Core;
 using Antura.Discover;
-using Antura.Discover.Interaction;
 using DG.DeExtensions;
 using TMPro;
 using UnityEngine;
@@ -86,10 +85,10 @@ namespace Antura.Debugging
         // ANTURA DISCOVER CHEATS
         readonly DebugCommand[] _discoverCountriesCheats = new[] {
             new DebugCommand("Print Quest Info", CommandCondition.OnPress, KeyCode.I, KeyModifier.Shift, on => {
-                QuestManager.I.PrintDebugInfo();
+                DiscoverBridge.PrintQuestInfo?.Invoke();
             }),
             new DebugCommand("Quest END", CommandCondition.OnPress, KeyCode.E, KeyModifier.Shift, on => {
-                QuestManager.I.QuestEnd();
+                DiscoverBridge.QuestEnd?.Invoke();
             })
         };
 
