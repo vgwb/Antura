@@ -22,7 +22,7 @@
         Learn_Spanish = 100,
         Learn_Cherokee = 110,
 
-
+        Discover_Europe = 1000,
         Discover_France = 1001,
         Discover_Poland = 1002,
     }

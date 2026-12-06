@@ -113,17 +113,35 @@ namespace Antura.Discover
         Time = 12              // understanding clocks/calendars
     }
 
-    public enum GameplayType
+    /// <summary>
+    /// What the player mainly does in a quest
+    /// A quest can have more than one
+    /// </summary>
+    public enum QuestMechanic
     {
-        Orientation,
-        Seek,
-        Parkour,
-        Puzzles,
-        Deduction,
-        Journey,
-        Arcade,
-        Memory,
-        Story
+        /// <summary>Reach a specific place: follow a route, find the way, visit landmarks.</summary>
+        Navigate = 0,
+        /// <summary>Find hidden or scattered objects (seek and find, scavenger hunt).</summary>
+        Seek = 1,
+        /// <summary>Platforming / movement challenge (jump, avoid, balance).</summary>
+        Parkour = 2,
+        /// <summary>Escape-room style: solve puzzles, use the right item in the right place.</summary>
+        Puzzle = 3,
+        /// <summary>Gather clues and infer the answer (investigation).</summary>
+        Deduction = 4,
+        /// <summary>Legacy: a travel-based quest. Prefer Navigate; kept for old assets.</summary>
+        Journey = 5,
+        /// <summary>Reflex / score based mini-game play.</summary>
+        Arcade = 6,
+        /// <summary>Memory based play.</summary>
+        Memory = 7,
+        /// <summary>Follow the story: dialogues, narration, reading and listening are the main content.</summary>
+        Story = 8,
+        /// <summary>Gather resources and combine / deliver them to build or fix something.</summary>
+        Craft = 9,
+        /// <summary>Two players on different devices must talk and share information live to succeed
+        /// (e.g. one sees the map, the other the clues). Usually combined with another mechanic.</summary>
+        Collaborative = 10
     }
 
     public enum Status

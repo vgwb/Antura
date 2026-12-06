@@ -62,8 +62,8 @@ namespace Antura.Discover.UI
             //         Description.text += "- " + word.GetLocalizedString() + "\n";
             //     }
             // }
-            // if (questData.Gameplay != null)
-            //     Description.text += "<b>Gameplay:</b> " + questData.Gameplay + "\n\n";
+            // if (questData.Mechanics != null)
+            //     Description.text += "<b>Gameplay:</b> " + questData.Mechanics + "\n\n";
             // if (questData.Content != "")
             //     Description.text += "<b>Didactical Content:</b>\n" + questData.Content + "\n\n";
 

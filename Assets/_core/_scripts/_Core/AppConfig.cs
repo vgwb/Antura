@@ -50,7 +50,6 @@ namespace Antura.Core
         public const string UrlWebsite = "http://www.antura.org";
         public const string UrlPrivacy = "http://www.antura.org/en/privacy-policy/";
         public const string UrlDonate = "http://www.antura.org/donate/";
-        public const string UrlUploadData = "https://upload.antura.org";
         public const string UrlStoreiOSApple = "https://itunes.apple.com/us/app/antura-and-the-letters/id1210334699?ls=1&mt=8";
         public const string UrlStoreAndroidGoogle = "https://play.google.com/store/apps/details?id=org.eduapp4syria.antura";
         public const string UrlCommunityTelegram = "https://t.me/antura";
@@ -61,7 +60,6 @@ namespace Antura.Core
         public const string UrlGithubRepository = "https://github.com/vgwb/Antura";
         public const string UrlTranslationsSheet = "https://docs.google.com/spreadsheets/d/1M3uOeqkbE4uyDs5us5vO-nAFT8Aq0LGBxjjT_CSScWw/edit";
         public const string UrlGithubProject = "https://github.com/orgs/vgwb/projects/2";
-        public const string UrlHomer = "https://homer.open-lab.com/?project_uid=0474c008-e8e9-4e69-a24e-1652618909210";
 
         // files
         public const string PdfAndroidInstall = "TeacherManual.pdf";

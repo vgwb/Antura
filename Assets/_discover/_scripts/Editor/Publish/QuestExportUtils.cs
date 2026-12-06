@@ -46,11 +46,17 @@ namespace Antura.Discover.Editor
             sb.AppendLine();
             sb.AppendLine("- Difficulty: " + q.Difficulty);
             sb.AppendLine("- Duration (min): " + q.Duration);
-            if (q.Gameplay != null && q.Gameplay.Count > 0)
+            if (q.Mechanics != null && q.Mechanics.Count > 0)
             {
-                sb.AppendLine("- Kind:");
-                foreach (var g in q.Gameplay)
+                sb.AppendLine("- Mechanics:");
+                foreach (var g in q.Mechanics)
                     sb.AppendLine("  - " + g);
+            }
+
+            if (q.NeedsPrintedPapers)
+            {
+                sb.AppendLine("- Needs printed papers: yes" +
+                    (string.IsNullOrEmpty(q.PrintableUrl) ? string.Empty : " ([print it here](" + q.PrintableUrl + "))"));
             }
 
             if (!string.IsNullOrEmpty(desc))

@@ -40,7 +40,8 @@ namespace Antura.Discover
                     Description.text += "- " + word.GetLocalizedString() + "\n";
                 }
             }
-            Description.text += "<b>Gameplay:</b> " + questData.Gameplay + "\n\n";
+            if (questData.Mechanics != null && questData.Mechanics.Count > 0)
+                Description.text += "<b>Gameplay:</b> " + string.Join(", ", questData.Mechanics) + "\n\n";
             Description.text += "<b>Didactical Content:</b>\n" + "" + "\n\n";
 
             if (questData.Thumbnail != null)

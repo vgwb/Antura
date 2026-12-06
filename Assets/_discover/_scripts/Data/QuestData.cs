@@ -100,7 +100,15 @@ namespace Antura.Discover
         public List<QuestData> Dependencies;
 
         [Header("Gameplay")]
-        public List<GameplayType> Gameplay;
+        [Tooltip("The core mechanics of this quest (what the player mainly does). Guideline: 1-2. Published on the website as 'Mechanics'.")]
+        [FormerlySerializedAs("Gameplay")]
+        public List<QuestMechanic> Mechanics;
+
+        [Header("Printed material")]
+        [Tooltip("The quest cannot be finished without a printed paper (hints, map, codes) downloaded from the website.")]
+        public bool NeedsPrintedPapers;
+        [Tooltip("Website page or PDF to print. Shown to the player before starting and published on the quest page.")]
+        public string PrintableUrl;
 
         [Header("Rewards")]
         [Range(0, 20)]
