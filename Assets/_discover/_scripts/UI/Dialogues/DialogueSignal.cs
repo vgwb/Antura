@@ -23,7 +23,7 @@ namespace Antura.Discover
         [DeEmptyAlert]
         [SerializeField] Sprite ico_talk_alt, ico_info_alt, ico_action_alt;
         [DeEmptyAlert]
-        [SerializeField] new Collider2D collider;
+        [SerializeField] Collider2D collider;
 
         #endregion
 

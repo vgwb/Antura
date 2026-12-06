@@ -49,12 +49,19 @@ namespace Antura.AnturaSpace
             }
         }
 
+        [System.NonSerialized]
         public AnturaIdleState Idle;
+        [System.NonSerialized]
         public AnturaCustomizationState Customization;
+        [System.NonSerialized]
         public AnturaDrawingAttentionState DrawingAttention;
+        [System.NonSerialized]
         public AnturaAnimateState Animate;
+        [System.NonSerialized]
         public AnturaSleepingState Sleeping;
+        [System.NonSerialized]
         public AnturaWaitingThrowState WaitingThrow;
+        [System.NonSerialized]
         public AnturaCatchingState Catching;
 
         private StateMachineManager stateManager = new StateMachineManager();

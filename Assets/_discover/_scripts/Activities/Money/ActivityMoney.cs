@@ -33,6 +33,7 @@ namespace Antura.Discover.Activities
 
         [Header("Debug/Info")]
         public int difficulty = 1;                 // 0..definition.MaxDifficulty
+        [System.NonSerialized]
         public System.Random prng = new System.Random();
 
         private MoneyData data;

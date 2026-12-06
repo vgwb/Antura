@@ -32,15 +32,15 @@ namespace Antura.Core
         /// Logs all MySQL database inserts.
         /// Set to FALSE for production.
         /// </summary>
-        public static bool DebugLogDbInserts = false;
+        public static readonly bool DebugLogDbInserts = false;
 
         // for Test configuration
-        public static bool DisableFirstContact = false;
+        public static readonly bool DisableFirstContact = false;
 
         public static bool MinigameTutorialsEnabled = true;
 
         // disables the listing and use of the Shaddah from all the words/book
-        public static bool DisableShaddah = true;
+        public static readonly bool DisableShaddah = true;
 
         #endregion
 
@@ -152,6 +152,13 @@ namespace Antura.Core
             float screenHeight = Screen.height / Screen.dpi;
             float diagonalInches = Mathf.Sqrt(Mathf.Pow(screenWidth, 2) + Mathf.Pow(screenHeight, 2));
             return diagonalInches;
+        }
+
+        [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            // Enter Play Mode without domain reload: reset static state as a fresh domain would
+            MinigameTutorialsEnabled = true;
         }
     }
 }

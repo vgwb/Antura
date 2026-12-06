@@ -111,7 +111,7 @@ namespace Antura.Helpers
 
         #region DateTime
 
-        private static DateTime TIME_START = new DateTime(1970, 1, 1, 0, 0, 0);
+        private static readonly DateTime TIME_START = new DateTime(1970, 1, 1, 0, 0, 0);
 
         public static int GetRelativeTimestampFromNow(int deltaDays)
         {

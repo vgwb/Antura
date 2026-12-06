@@ -135,8 +135,10 @@ namespace Antura.Teacher.Test
         public Toggle journeywrong_in;
 
         [HideInInspector]
+        [System.NonSerialized]
         public Dictionary<MiniGameCode, Button> minigamesButtonsDict = new Dictionary<MiniGameCode, Button>();
         [HideInInspector]
+        [System.NonSerialized]
         public Dictionary<QuestionBuilderType, Button> qbButtonsDict = new Dictionary<QuestionBuilderType, Button>();
 
         void Start()

@@ -6,7 +6,7 @@ namespace Antura.Minigames.DancingDots
 {
     public class DancingDotsDraggableDot : MonoBehaviour
     {
-        public static bool ALLOW_ANY_DROPZONE_FOR_ANY_LETTER = true;
+        public static readonly bool ALLOW_ANY_DROPZONE_FOR_ANY_LETTER = true;
 
         private Vector3 screenPoint;
         private Vector3 offset;

@@ -36,6 +36,7 @@ namespace Antura.Minigames.ReadingGame
 
         [Header("Parameters - Follow Song")]
         [HideInInspector]
+        [System.NonSerialized]
         public KaraokeSong songToPlay;
 
         public AudioClip alphabetSongAudio => AppManager.I.AssetManager.GetSongClip("AlphabetSong");

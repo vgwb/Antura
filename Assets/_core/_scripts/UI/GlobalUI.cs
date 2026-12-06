@@ -204,5 +204,18 @@ namespace Antura.UI
             EventSystem.current.RaycastAll(eventDataCurrentPosition, results);
             return results.Count > 0;
         }
+
+        [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            // Enter Play Mode without domain reload: reset static state as a fresh domain would
+            I = default;
+            SceneTransitioner = default;
+            ContinueScreen = default;
+            WidgetPopupWindow = default;
+            WidgetSubtitles = default;
+            PauseMenu = default;
+            Prompt = default;
+        }
     }
 }

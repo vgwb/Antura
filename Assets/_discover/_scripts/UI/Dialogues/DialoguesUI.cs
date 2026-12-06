@@ -11,6 +11,7 @@ namespace Antura.Discover
     public class DialoguesUI : MonoBehaviour
     {
 
+        [System.NonSerialized]
         public YarnTaskCompletionSource<DialogueOption?>? OnOptionSelected;
 
         public enum DialogueType

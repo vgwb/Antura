@@ -125,5 +125,14 @@ namespace Antura.Discover
             var entries = db.AllData != null ? db.AllData.Count : 0;
             Debug.Log($"[DatabaseProvider] Loaded Discover Database via {origin} ({path}) with {entries} entries.");
         }
+
+        [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            // Enter Play Mode without domain reload: reset static state as a fresh domain would
+            _instance = default;
+            _missingLogged = default;
+            _lastLoadedPath = default;
+        }
     }
 }

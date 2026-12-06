@@ -15,10 +15,14 @@ public class CustomSceneManager : MonoBehaviour
 
     [HideInInspector]
     public DatabaseLoader dbLoader;
+    [System.NonSerialized]
     public DatabaseManager dbManager;
+    [System.NonSerialized]
     public TeacherAI teacherAI;
     public PlayerProfile playerProfile;
+    [System.NonSerialized]
     public VocabularyHelper vocabularyHelper;
+    [System.NonSerialized]
     public ScoreHelper scoreHelper;
 
     void Start()

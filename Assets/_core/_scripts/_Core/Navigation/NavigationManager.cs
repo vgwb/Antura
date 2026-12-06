@@ -20,10 +20,12 @@ namespace Antura.Core
     /// </summary>
     public class NavigationManager : MonoBehaviour
     {
-        public static bool TEST_SKIP_GAMES = false;
+        public static readonly bool TEST_SKIP_GAMES = false;
 
+        [System.NonSerialized]
         public NavigationData NavData;
 
+        [System.NonSerialized]
         public SceneTransitionManager SceneTransitionManager = new SceneTransitionManager();
 
         private List<KeyValuePair<AppScene, AppScene>> customTransitions = new List<KeyValuePair<AppScene, AppScene>>();

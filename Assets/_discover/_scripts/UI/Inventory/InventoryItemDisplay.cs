@@ -16,6 +16,7 @@ namespace Antura.Discover
         public GameObject SelectionHighlight;
         [Tooltip("Optional: border image to pulse alpha when selected.")]
         public Image SelectionBorderImage;
+        [System.NonSerialized]
         public InventoryItem CurrentItemData;
         private int lastQuantity = 0;
         private Vector3 _iconInitialScale;

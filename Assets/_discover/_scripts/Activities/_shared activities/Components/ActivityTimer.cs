@@ -13,6 +13,7 @@ namespace Antura.Discover.Activities
     {
         #region EVENTS
 
+        [System.NonSerialized]
         public ActionEvent OnTimerElapsed = new("ActivityTimer.OnTimerElapsed");
 
         #endregion

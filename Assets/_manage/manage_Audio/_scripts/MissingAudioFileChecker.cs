@@ -23,6 +23,7 @@ namespace Antura.Test
         List<string> folders;
 
         private ContentConfig ContentTarget;
+        [System.NonSerialized]
         public DatabaseManager dbManager;
         public bool CheckDialogs;
         public bool CheckLetters;

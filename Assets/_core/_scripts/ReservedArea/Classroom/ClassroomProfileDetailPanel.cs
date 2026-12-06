@@ -17,8 +17,11 @@ namespace Antura.UI
     {
         #region EVENTS
 
+        [System.NonSerialized]
         public ActionEvent OnBackClicked = new("ClassroomProfileDetailPanel.OnBackClicked");
+        [System.NonSerialized]
         public ActionEvent<PlayerProfilePreview> OnDeleteProfileRequested = new("ClassroomProfileDetailPanel.OnDeleteProfileRequested");
+        [System.NonSerialized]
         public ActionEvent<PlayerProfilePreview> OnEditProfileRequested = new("ClassroomProfileDetailPanel.OnEditProfileRequested");
 
         #endregion

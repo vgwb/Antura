@@ -36,8 +36,11 @@ namespace Antura.Discover
 
         public List<ActivityConfig> ActivityConfigs;
         public QuestTask[] QuestTasks;
+        [System.NonSerialized]
         public InventoryManager Inventory;
+        [System.NonSerialized]
         public ProgressManager Progress;
+        [System.NonSerialized]
         public QuestTaskManager TaskManager;
 
         private GameObject currentNPC;

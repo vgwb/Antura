@@ -43,5 +43,12 @@ namespace Antura.Assessment
 
         public float TimeToShowCompleteWord = 3.3f;
         public LivingLetterDataType AnswerType { get; set; }
+
+        [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            // Enter Play Mode without domain reload: reset static state as a fresh domain would
+            instance = default;
+        }
     }
 }

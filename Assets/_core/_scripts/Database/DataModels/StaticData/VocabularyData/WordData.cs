@@ -221,7 +221,7 @@ namespace Antura.Database
             return Equals(other);
         }
 
-        private static WordEqualityStrictness DefaultStrictness = WordEqualityStrictness.Spelling;
+        private static readonly WordEqualityStrictness DefaultStrictness = WordEqualityStrictness.Spelling;
         public override int GetHashCode()
         {
             switch (DefaultStrictness)

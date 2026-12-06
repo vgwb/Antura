@@ -78,6 +78,7 @@ namespace Antura.Minigames.SickLetters
         public PlayGameState PlayState { get; private set; }
         public ResultGameState ResultState { get; private set; }
 
+        [System.NonSerialized]
         public QuestionsManager questionManager;
 
         protected override void OnInitialize(IGameContext context)

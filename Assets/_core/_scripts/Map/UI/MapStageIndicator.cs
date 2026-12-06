@@ -14,7 +14,7 @@ namespace Antura.Map
 
         private readonly List<MapStageIndicatorIcon> icons = new List<MapStageIndicatorIcon>();
 
-        private static int DIRECTION = 1;
+        private static readonly int DIRECTION = 1;
 
         /// <summary>
         /// Initializes the widget

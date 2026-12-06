@@ -804,5 +804,12 @@ namespace Antura.Map
 
         #endregion
 
+
+        [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            // Enter Play Mode without domain reload: reset static state as a fresh domain would
+            TEST_JOURNEY_POS = false;
+        }
     }
 }

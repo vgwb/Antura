@@ -141,6 +141,7 @@ namespace Antura.Minigames.MissingLetter
         public bool m_AnturaTriggered = false;
 
         [HideInInspector]
+        [System.NonSerialized]
         public RoundManager m_oRoundManager;
 
         [HideInInspector]
@@ -216,5 +217,13 @@ namespace Antura.Minigames.MissingLetter
         }
 
         #endregion
+
+        [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            // Enter Play Mode without domain reload: reset static state as a fresh domain would
+            VISUAL_DEBUG = false;
+            helpColor = Color.magenta;
+        }
     }
 }

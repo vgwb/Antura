@@ -582,7 +582,7 @@ namespace Antura.Discover.Editor
         {
             try
             {
-                foreach (var asm in AppDomain.CurrentDomain.GetAssemblies())
+                foreach (var asm in UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies())
                 {
                     try
                     {

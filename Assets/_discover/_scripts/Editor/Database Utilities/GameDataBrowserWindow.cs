@@ -254,7 +254,7 @@ namespace Antura.Discover
             try
             {
                 var baseType = typeof(IdentifiedData);
-                var assemblies = AppDomain.CurrentDomain.GetAssemblies();
+                var assemblies = UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies();
                 var concreteTypes = new List<Type>();
                 foreach (var asm in assemblies)
                 {
@@ -2698,7 +2698,7 @@ namespace Antura.Discover
 
         private static Type FindTypeByName(string name)
         {
-            foreach (var asm in AppDomain.CurrentDomain.GetAssemblies())
+            foreach (var asm in UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies())
             {
                 try
                 {

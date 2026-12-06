@@ -56,7 +56,8 @@ namespace Antura.Discover.Audio.Editor
             }
         }
 
-        [Serializable]
+        // Serialized only with Newtonsoft.Json (which does not need [Serializable]);
+        // no Unity [Serializable] so Unity's serialization analyzer does not flag int? fields.
         private class ManifestLine
         {
             public string key;
@@ -71,7 +72,6 @@ namespace Antura.Discover.Audio.Editor
             public string textHash;
         }
 
-        [Serializable]
         private class Manifest
         {
             public string version = "1";
@@ -80,7 +80,6 @@ namespace Antura.Discover.Audio.Editor
             public List<ManifestLine> lines = new();
         }
 
-        [Serializable]
         private class CardManifestLine
         {
             public string key;
@@ -94,7 +93,6 @@ namespace Antura.Discover.Audio.Editor
             public string textHash;
         }
 
-        [Serializable]
         private class CardManifest
         {
             public string version = "1";

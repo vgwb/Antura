@@ -630,6 +630,13 @@ namespace Antura.Minigames.MakeFriends
 
             PlayState.OnResult();
         }
+
+        [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            // Enter Play Mode without domain reload: reset static state as a fresh domain would
+            VISUAL_DEBUG = false;
+        }
     }
 
 }

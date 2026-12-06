@@ -40,6 +40,7 @@ namespace KinematicCharacterController
         public bool MustUnground;
         public float MustUngroundTime;
         public bool LastMovementIterationFoundAnyGround;
+        [System.NonSerialized]
         public CharacterTransientGroundingReport GroundingStatus;
 
         public Rigidbody AttachedRigidbody;

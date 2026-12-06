@@ -6,7 +6,7 @@ namespace Antura.Minigames.Maze
 {
     public class MazeTimer : MonoBehaviour
     {
-        public static bool ENABLE_TIMER = false;
+        public static readonly bool ENABLE_TIMER = false;
 
         [HideInInspector]
         public float time;

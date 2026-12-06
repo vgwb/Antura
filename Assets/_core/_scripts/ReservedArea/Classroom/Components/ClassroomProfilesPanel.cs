@@ -13,6 +13,7 @@ namespace Antura.UI
     {
         #region EVENTS
 
+        [System.NonSerialized]
         public ActionEvent<PlayerProfilePreview> OnProfileClicked = new("ClassroomProfilesPanel.OnProfileClicked");
 
         #endregion

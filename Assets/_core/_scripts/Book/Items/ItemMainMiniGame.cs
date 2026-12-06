@@ -12,6 +12,7 @@ namespace Antura.Book
     /// </summary>
     public class ItemMainMiniGame : MonoBehaviour
     {
+        [System.NonSerialized]
         public MainMiniGame mainGameInfo;
 
         public Image BackgroundImage;

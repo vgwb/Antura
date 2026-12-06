@@ -61,6 +61,7 @@ namespace Antura.Minigames.DancingDots
         public DancingDotsDiacriticPosition activeDiacritic;
 
         [HideInInspector]
+        [System.NonSerialized]
         public DancingDotsQuestionsManager questionsManager;
 
         [HideInInspector]

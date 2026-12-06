@@ -12,6 +12,7 @@ namespace Antura.Book
     /// </summary>
     public class ItemMiniGame : MonoBehaviour, IPointerClickHandler
     {
+        [System.NonSerialized]
         public MiniGameInfo miniGameInfo;
 
         public UIMinigameVariationBadge Badge;

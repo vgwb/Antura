@@ -20,6 +20,7 @@ namespace Antura.Minigames.Tobogan
         public GameObject shadow;
 
         // Used to manage the backlog in the tube and the falling letter
+        [System.NonSerialized]
         public Queue<LivingLetterRagdoll> backlogTube = new Queue<LivingLetterRagdoll>();
         LivingLetterRagdoll fallingLetter;
         float tremblingTimer = 0;

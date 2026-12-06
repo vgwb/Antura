@@ -516,6 +516,14 @@ namespace Antura.Profile
         }
 
         #endregion
+
+        [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            // Enter Play Mode without domain reload: reset static state as a fresh domain would
+            VERBOSE = true;
+            FORCE_FIRST_CONTACT_START = false;
+        }
     }
 
 }

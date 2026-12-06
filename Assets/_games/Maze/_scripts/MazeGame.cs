@@ -439,6 +439,7 @@ namespace Antura.Minigames.Maze
                 child.gameObject.SetActive(false);
             }
         }
+        [System.NonSerialized]
         public LL_LetterData currentLL;
 
         public NewMazeLetter newMazeLetter;
@@ -724,6 +725,13 @@ namespace Antura.Minigames.Maze
             inputManager = context.GetInputManager();
             inputManager.onPointerDown += OnPointerDown;
             inputManager.onPointerUp += OnPointerUp;
+        }
+
+        [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            // Enter Play Mode without domain reload: reset static state as a fresh domain would
+            instance = default;
         }
     }
 }

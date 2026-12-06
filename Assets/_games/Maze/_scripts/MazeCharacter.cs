@@ -593,7 +593,7 @@ namespace Antura.Minigames.Maze
             OnPathMoveComplete();
         }
 
-        public static bool LOSE_ON_SINGLE_PATH = false;
+        public static readonly bool LOSE_ON_SINGLE_PATH = false;
 
         public bool HasCompletedPath => reachedFruitIndex == _fruits.Count - 1;
 

@@ -51,6 +51,7 @@ namespace Antura.Minigames.Egg
             tutorialFlag = false;
         }
 
+        [System.NonSerialized]
         public EggChallenge CurrentQuestion;
 
         public EggIntroductionState IntroductionState { get; private set; }

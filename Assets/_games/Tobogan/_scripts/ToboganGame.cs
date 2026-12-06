@@ -22,6 +22,7 @@ namespace Antura.Minigames.Tobogan
         public Camera tubesCamera;
         public ToboganFeedbackGraphics feedbackGraphics;
 
+        [System.NonSerialized]
         public QuestionsManager questionsManager;
 
         public int CurrentScoreRecord { get; private set; }

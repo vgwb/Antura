@@ -269,5 +269,17 @@ namespace KinematicCharacterController
                 mover.LatestInterpolationRotation = newRot;
             }
         }
+
+        [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            // Enter Play Mode without domain reload: reset static state as a fresh domain would
+            _instance = default;
+            CharacterMotors = new List<KinematicCharacterMotor>();
+            PhysicsMovers = new List<PhysicsMover>();
+            _lastCustomInterpolationStartTime = -1f;
+            _lastCustomInterpolationDeltaTime = -1f;
+            Settings = default;
+        }
     }
 }

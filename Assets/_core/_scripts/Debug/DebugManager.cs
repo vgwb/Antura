@@ -24,7 +24,9 @@ namespace Antura.Debugging
 
         public delegate void OnSkipCurrentSceneDelegate();
 
+#pragma warning disable CS0067, CS0414 // raised only by SkipCurrentScene(), currently disabled (TEMP)
         public static event OnSkipCurrentSceneDelegate OnSkipCurrentScene;
+#pragma warning restore CS0067, CS0414
 
         public delegate void OnForceCurrentMinigameEndDelegate(int value);
 
@@ -314,5 +316,14 @@ namespace Antura.Debugging
         }
 
         #endregion
+
+        [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            // Enter Play Mode without domain reload: reset static state as a fresh domain would
+            I = default;
+            OnSkipCurrentScene = null;
+            OnForceCurrentMinigameEnd = null;
+        }
     }
 }

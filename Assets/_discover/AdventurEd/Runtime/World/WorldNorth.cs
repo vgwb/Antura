@@ -74,5 +74,12 @@ namespace AdventurEd
             float bearingCW = Mathf.Repeat(360f - angle, 360f);
             return bearingCW;
         }
+
+        [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            // Enter Play Mode without domain reload: reset static state as a fresh domain would
+            _instance = default;
+        }
     }
 }

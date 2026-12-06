@@ -12,6 +12,7 @@ namespace Antura.UI
     {
         #region EVENTS
 
+        [System.NonSerialized]
         public ActionEvent OnClosing = new("GlobalPopup.OnClosing");
 
         #endregion

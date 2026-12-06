@@ -32,12 +32,13 @@ namespace Antura.Database.Management
 
         private DatabaseLoader dbLoader;
         [HideInInspector]
+        [System.NonSerialized]
         public DatabaseManager dbManager;
         private TeacherAI teacherAI;
         private PlayerProfile playerProfile;
         private VocabularyHelper vocabularyHelper;
         private ScoreHelper scoreHelper;
-        public static string DEBUG_PLAYER_UUID = "TEST";
+        public static readonly string DEBUG_PLAYER_UUID = "TEST";
 
         [Header("Test")]
         public string TestCustomProfile;

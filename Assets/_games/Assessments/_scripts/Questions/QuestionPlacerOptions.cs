@@ -44,5 +44,12 @@ namespace Antura.Assessment
                 Debug.LogWarning("main Camera is not the orthographic one");
             }
         }
+
+        [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            // Enter Play Mode without domain reload: reset static state as a fresh domain would
+            instance = default;
+        }
     }
 }

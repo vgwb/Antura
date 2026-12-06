@@ -49,9 +49,9 @@ namespace Antura.AnturaSpace.UI
         public event Action onEnterCustomization;
         public event Action onExitCustomization;
 
-        public static bool MERGE_EARS = true;
-        public static bool MERGE_REMOVE_INTO_PROPS = true;
-        public static bool REWARDS_CAN_BE_BOUGHT = true;
+        public static readonly bool MERGE_EARS = true;
+        public static readonly bool MERGE_REMOVE_INTO_PROPS = true;
+        public static readonly bool REWARDS_CAN_BE_BOUGHT = true;
 
         public delegate void AnturaSpaceUIEvent(string _id);
 
@@ -950,5 +950,15 @@ namespace Antura.AnturaSpace.UI
             return ScreenToUIPoint(uiCamera.WorldToScreenPoint(pos));
         }
 
+
+        [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            // Enter Play Mode without domain reload: reset static state as a fresh domain would
+            MaxItems = 12;
+            onRewardCategorySelectedInCustomization = null;
+            onRewardSelectedInCustomization = null;
+            I = default;
+        }
     }
 }

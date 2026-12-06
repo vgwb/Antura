@@ -78,6 +78,7 @@ namespace Antura.Minigames.Balloons
         public IQuestionPack questionPack;
         public ILivingLetterData question;
         public List<ILivingLetterData> correctAnswers;
+        [System.NonSerialized]
         public IEnumerable<ILivingLetterData> wrongAnswers;
         private ILivingLetterData lastDroppedLivingLetter;
         public int countingIndex;
@@ -807,7 +808,7 @@ namespace Antura.Minigames.Balloons
             }
         }
 
-        public static bool HACK_INVERTED_BALLOONS_LOGIC = true;
+        public static readonly bool HACK_INVERTED_BALLOONS_LOGIC = true;
 
         private void CreateFloatingLetters_Letter()
         {
@@ -1394,6 +1395,13 @@ namespace Antura.Minigames.Balloons
         {
             wordFlexibleContainer.gameObject.transform.DOKill(true);
             wordFlexibleContainer.gameObject.transform.DOShakeScale(0.5f);
+        }
+
+        [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            // Enter Play Mode without domain reload: reset static state as a fresh domain would
+            instance = default;
         }
     }
 }

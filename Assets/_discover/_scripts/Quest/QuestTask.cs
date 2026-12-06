@@ -37,6 +37,7 @@ namespace Antura.Discover
         [Tooltip("Optional target to activate.")]
         public GameObject TargetPoint;
 
+        [System.NonSerialized]
         public QuestNode InfoNode;
         public int Collected { get; private set; }
 

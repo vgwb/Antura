@@ -93,5 +93,12 @@ namespace Antura.Minigames.ThrowBalls
 
             return ((MAX_Z - Z) / (MAX_Z - MIN_Z)) * VXZ1 + ((Z - MIN_Z) / (MAX_Z - MIN_Z)) * VXZ2;
         }
+
+        [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            // Enter Play Mode without domain reload: reset static state as a fresh domain would
+            instance = default;
+        }
     }
 }

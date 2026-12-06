@@ -25,5 +25,12 @@ namespace Antura.Minigames.ThrowBalls
             float scale = 6f + ballElevation * 0.5f;
             transform.localScale = new Vector3(scale, scale, 12.72f);
         }
+
+        [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            // Enter Play Mode without domain reload: reset static state as a fresh domain would
+            instance = default;
+        }
     }
 }

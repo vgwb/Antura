@@ -36,11 +36,11 @@ namespace Antura.Map
         public GameObject ropePrefab;
 
         // Configuration
-        private static float preferredDotsSpan = 5.0f;
-        private static float startAppearDuration = 0.1f;
-        private static float appearSpeedupMultiplier = 0.95f;
-        private static float minAppearDuration = 0.05f;
-        private static float pinAppearDuration = 2f;
+        private static readonly float preferredDotsSpan = 5.0f;
+        private static readonly float startAppearDuration = 0.1f;
+        private static readonly float appearSpeedupMultiplier = 0.95f;
+        private static readonly float minAppearDuration = 0.05f;
+        private static readonly float pinAppearDuration = 2f;
 
         #region Properties
 

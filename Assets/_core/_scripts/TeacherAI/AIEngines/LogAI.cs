@@ -42,7 +42,7 @@ namespace Antura.Teacher
     /// </summary>
     public class LogAI
     {
-        public static bool UNLOCK_AT_PLAYSESSION_END = true;
+        public static readonly bool UNLOCK_AT_PLAYSESSION_END = true;
 
         // References
         DatabaseManager db;

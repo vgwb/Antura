@@ -30,6 +30,7 @@ namespace Antura.Discover
         public float bobbingSpeed = 1f; // Speed of bobbing motion
 
 
+        [System.NonSerialized]
         public InventoryItem ItemData; // Used to store item data for inventory
 
         private Vector3 startPosition;

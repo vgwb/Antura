@@ -732,6 +732,13 @@ namespace Antura.Audio
                 return true;
             return false;
         }
+
+        [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            // Enter Play Mode without domain reload: reset static state as a fresh domain would
+            I = default;
+        }
     }
 
     public struct SourcePath

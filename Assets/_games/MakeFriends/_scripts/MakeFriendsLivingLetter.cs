@@ -13,11 +13,13 @@ namespace Antura.Minigames.MakeFriends
         public float focusOnTouchTime;
         public Animator animator;
         public Collider letterCollider;
+        [System.NonSerialized]
         public LL_LetterData letterData;
         public TMP_Text tmpText;
         [HideInInspector]
         public GameObject container;
         [HideInInspector]
+        [System.NonSerialized]
         public LL_WordData wordData;
 
         //private Vector3 standingPosition;

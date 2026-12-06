@@ -533,7 +533,7 @@ namespace Antura.Language
         }
 
 
-        private static bool REPOPULATE_DIACRITIC_ENTRY_TABLE_FROM_HARDCODED_COMBOS = false;
+        private static readonly bool REPOPULATE_DIACRITIC_ENTRY_TABLE_FROM_HARDCODED_COMBOS = false;
         public static bool REFRESH_DIACRITIC_ENTRY_TABLE_FROM_LETTERS_DB = false;
 
         public void RebuildDiacriticCombos()
@@ -676,5 +676,17 @@ namespace Antura.Language
 
         #endregion
 
+
+        [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            // Enter Play Mode without domain reload: reset static state as a fresh domain would
+            allLetterData = default;
+            unicodeLookUpCache = new Dictionary<string, UnicodeLookUpEntry>();
+            diacriticComboLookUpCache = new Dictionary<DiacriticComboLookUpEntry, LetterData>();
+            hasSetupMappings = false;
+            DiacriticCombos2Fix = null;
+            REFRESH_DIACRITIC_ENTRY_TABLE_FROM_LETTERS_DB = false;
+        }
     }
 }

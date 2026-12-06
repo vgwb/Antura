@@ -26,26 +26,40 @@ namespace Antura.Core
     [DefaultExecutionOrder(-900)]
     public class AppManager : SingletonMonoBehaviour<AppManager>
     {
-        public static bool VERBOSE_INVERSION = false;
+        public static readonly bool VERBOSE_INVERSION = false;
 
         public AppEditionConfig AppEdition => RootConfig.LoadedAppEdition;
         public ContentConfig ContentEdition => RootConfig.ContentEdition;
 
         public RootConfig RootConfig;
+        [System.NonSerialized]
         public LanguageManager LanguageManager;
 
+        [System.NonSerialized]
         public AppSettingsManager AppSettingsManager;
+        [System.NonSerialized]
         public TeacherAI Teacher;
+        [System.NonSerialized]
         public VocabularyHelper VocabularyHelper;
+        [System.NonSerialized]
         public ScoreHelper ScoreHelper;
+        [System.NonSerialized]
         public JourneyHelper JourneyHelper;
+        [System.NonSerialized]
         public DatabaseManager DB;
+        [System.NonSerialized]
         public MiniGameLauncher GameLauncher;
+        [System.NonSerialized]
         public LogManager LogManager;
+        [System.NonSerialized]
         public ServicesManager Services;
+        [System.NonSerialized]
         public FirstContactManager FirstContactManager;
+        [System.NonSerialized]
         public PlayerProfileManager PlayerProfileManager;
+        [System.NonSerialized]
         public RewardSystemManager RewardSystemManager;
+        [System.NonSerialized]
         public AssetManager AssetManager;
 
         [HideInInspector]

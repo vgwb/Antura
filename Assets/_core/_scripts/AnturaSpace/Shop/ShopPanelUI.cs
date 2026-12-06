@@ -35,7 +35,9 @@ namespace Antura.AnturaSpace
         private Tween showShopPanelTween,
             showDragPanelTween;
 
+        [System.NonSerialized]
         public Tween showConfirmationPanelTween;
+        [System.NonSerialized]
         public Tween showPurchasePanelAlwaysAvailableTween;
 
         public ShopActionUI GetActionUIByName(string actionName)

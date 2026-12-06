@@ -120,5 +120,16 @@ namespace Antura.UI
         }
 
         #endregion
+
+        [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            // Enter Play Mode without domain reload: reset static state as a fresh domain would
+            Starbar = default;
+            Timer = default;
+            Lives = default;
+            I = default;
+            elements = default;
+        }
     }
 }

@@ -11,7 +11,7 @@ namespace Antura.Rewards
     /// </summary>
     public class PlaySessionResultScene : SceneBase
     {
-        private static bool UNLOCK_AT_EACH_PS = false;  // if true, we unlock something at the end of each PS
+        private static readonly bool UNLOCK_AT_EACH_PS = false;  // if true, we unlock something at the end of each PS
 
         protected override void Start()
         {

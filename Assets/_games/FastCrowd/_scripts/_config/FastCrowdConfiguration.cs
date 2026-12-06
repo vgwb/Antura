@@ -285,5 +285,12 @@ namespace Antura.Minigames.FastCrowd
             || Variation == FastCrowdVariation.OrderedImage_Colors
             || Variation == FastCrowdVariation.OrderedImage_Months
             || Variation == FastCrowdVariation.OrderedImage_Days_Seasons;
+
+        [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            // Enter Play Mode without domain reload: reset static state as a fresh domain would
+            instance = default;
+        }
     }
 }

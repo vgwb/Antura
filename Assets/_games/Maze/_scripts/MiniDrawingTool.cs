@@ -6,7 +6,7 @@ namespace Antura.Minigames.Maze
 {
     public class MiniDrawingTool : MonoBehaviour
     {
-        public static bool DISTANCE_FROM_BORDERS = false; // True: error if hitting borders. False: error if getting too far from the inner line.
+        public static readonly bool DISTANCE_FROM_BORDERS = false; // True: error if hitting borders. False: error if getting too far from the inner line.
 
         public void Update()
         {

@@ -52,6 +52,7 @@ namespace Antura.Minigames.Scanner
         public List<ILivingLetterData> wordData;
 
         [HideInInspector]
+        [System.NonSerialized]
         public ScannerRoundsManager roundsManager;
 
         [HideInInspector]

@@ -619,5 +619,13 @@ namespace Antura.Assessment
                 context.AnswerPlacer = new OrderedAnswerPlacer(context.AudioManager, placerOptions);
             }
         }
+
+        [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            // Enter Play Mode without domain reload: reset static state as a fresh domain would
+            rounds = default;
+            placerOptions = default;
+        }
     }
 }

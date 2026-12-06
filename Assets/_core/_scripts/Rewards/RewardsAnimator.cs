@@ -110,7 +110,7 @@ namespace Antura.Rewards
             newRewardInstantiatedGO = rewardsSceneController.InstantiateReward(rewardPack);
         }
 
-        public static bool GIVE_BONES_ONLY = true;
+        public static readonly bool GIVE_BONES_ONLY = true;
 
 
         private bool isGivingBones;

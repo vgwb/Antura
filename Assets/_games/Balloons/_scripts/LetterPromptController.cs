@@ -7,6 +7,7 @@ namespace Antura.Minigames.Balloons
     public class LetterPromptController : MonoBehaviour
     {
         public TMP_Text LetterLabel;
+        [System.NonSerialized]
         public LL_LetterData LetterData;
         public Animator animator;
 
