@@ -14,17 +14,19 @@ namespace Antura.Core.Services.Gallery
 
         public void DetectWriteAccess()
         {
-            var permission = NativeGallery.CheckPermission(NativeGallery.PermissionType.Write, NativeGallery.MediaType.Image);
-            HasWriteAccess = (permission == NativeGallery.Permission.ShouldAsk || permission == NativeGallery.Permission.Granted);
-            if (!HasWriteAccess)
-                Debug.LogWarning("Has no write access to the gallery!");
+            // NativeGallery 1.9+: permission is requested on save
+            HasWriteAccess = true;
         }
 
         public bool SaveScreenshot(Texture2D texture)
         {
             bool saveSuccess = false;
-            NativeGallery.Permission permission = NativeGallery.SaveImageToGallery(texture, "Antura", "AnturaSpace" + (Time.time / 1000) + ".png", (success, path) => saveSuccess = success);
-            Debug.Log("SaveScreenshot Permission result: " + permission);
+            NativeGallery.SaveImageToGallery(texture, "Antura", "AnturaSpace" + (Time.time / 1000) + ".png", (success, path) =>
+            {
+                saveSuccess = success;
+                if (!success)
+                    Debug.LogWarning("SaveScreenshot failed: " + path);
+            });
             return saveSuccess;
 
             //if (HasWriteAccess) {
