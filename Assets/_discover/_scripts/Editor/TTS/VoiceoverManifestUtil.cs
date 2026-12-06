@@ -56,8 +56,7 @@ namespace Antura.Discover.Audio.Editor
             }
         }
 
-        // Serialized only with Newtonsoft.Json (which does not need [Serializable]);
-        // no Unity [Serializable] so Unity's serialization analyzer does not flag int? fields.
+        // Newtonsoft only
         private class ManifestLine
         {
             public string key;

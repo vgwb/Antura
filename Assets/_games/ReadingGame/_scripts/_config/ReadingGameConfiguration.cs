@@ -161,7 +161,6 @@ namespace Antura.Minigames.ReadingGame
         [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
         {
-            // Enter Play Mode without domain reload: reset static state as a fresh domain would
             instance = default;
         }
     }

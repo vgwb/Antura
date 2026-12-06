@@ -134,10 +134,13 @@ namespace Antura.Scenes
             GlobalUI.ShowBackButton(false);
 
             var btn = selectLearningContentPanel.SelectedButton;
-            bool waiting = true;
-            AudioManager.I.PlayDialogue(LocalizationManager.GetLocalizationData(btn.LocKey), selectNativeLanguagePanel.SelectedCode, callback: () => waiting = false, clearPreviousCallback: true);
-            while (waiting)
-                yield return null;
+            if (btn.TryGetLocKey(out var locKey))
+            {
+                bool waiting = true;
+                AudioManager.I.PlayDialogue(LocalizationManager.GetLocalizationData(locKey), selectNativeLanguagePanel.SelectedCode, callback: () => waiting = false, clearPreviousCallback: true);
+                while (waiting)
+                    yield return null;
+            }
 
             HasSelectedEdition = true;
 
@@ -187,7 +190,6 @@ namespace Antura.Scenes
         [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
         {
-            // Enter Play Mode without domain reload: reset static state as a fresh domain would
             HasSelectedEdition = default;
         }
     }

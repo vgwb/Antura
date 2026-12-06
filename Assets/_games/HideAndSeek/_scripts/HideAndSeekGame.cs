@@ -89,7 +89,6 @@ namespace Antura.Minigames.HideAndSeek
         [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
         {
-            // Enter Play Mode without domain reload: reset static state as a fresh domain would
             STARS_1_THRESHOLD = 2;
             STARS_2_THRESHOLD = 5;
             STARS_3_THRESHOLD = 9;

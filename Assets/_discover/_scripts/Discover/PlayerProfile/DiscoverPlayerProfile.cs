@@ -4,8 +4,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-// The profile is saved with Newtonsoft.Json (DiscoverProfileManager), which handles these
-// dictionaries; Unity serialization is not used for them, so UAC1015 does not apply here.
+// saved with Newtonsoft, not Unity
 #pragma warning disable UAC1015
 
 namespace Antura.Discover

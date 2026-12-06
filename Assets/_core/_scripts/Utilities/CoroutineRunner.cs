@@ -9,29 +9,39 @@ namespace Antura
     public class CoroutineRunner : MonoBehaviour
     {
         static CoroutineRunner I;
-        
-        static CoroutineRunner()
+
+        // lazy: survives Play Mode without domain reload
+        static CoroutineRunner Get()
         {
-            GameObject go = new GameObject("CoroutineRunner");
-            I = go.AddComponent<CoroutineRunner>();
-            DontDestroyOnLoad(go);
+            if (I == null)
+            {
+                GameObject go = new GameObject("CoroutineRunner");
+                I = go.AddComponent<CoroutineRunner>();
+                DontDestroyOnLoad(go);
+            }
+            return I;
         }
 
         #region Public Methods
         
         public static void CancelCoroutine(ref Coroutine coroutine)
         {
+            if (I == null)
+            {
+                coroutine = null;
+                return;
+            }
             I.CancelCoroutine(ref coroutine);
         }
 
         public static void RestartCoroutine(ref Coroutine coroutine, IEnumerator coroutineMethod)
         {
-            I.RestartCoroutine(ref coroutine, coroutineMethod);
+            Get().RestartCoroutine(ref coroutine, coroutineMethod);
         }
         
         public static void FireCoroutine(IEnumerator coroutineMethod)
         {
-            I.StartCoroutine(coroutineMethod);
+            Get().StartCoroutine(coroutineMethod);
         }
 
         #endregion
@@ -39,7 +49,6 @@ namespace Antura
         [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
         {
-            // Enter Play Mode without domain reload: reset static state as a fresh domain would
             I = default;
         }
     }

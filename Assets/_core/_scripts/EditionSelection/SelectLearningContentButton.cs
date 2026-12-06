@@ -32,7 +32,16 @@ namespace Antura.UI
 
             iconImage.sprite = editionConfig.TransitionLogo;
 
-            Title.SetOverridenLanguageText(parentPanel.SelectedNativeCode, LocKey);
+            if (TryGetLocKey(out var locKey))
+            {
+                Title.SetOverridenLanguageText(parentPanel.SelectedNativeCode, locKey);
+            }
+            else
+            {
+                // missing loc key: raw title
+                Debug.LogWarning($"[SelectLearningContentButton] Missing LocalizationDataId '{LocKeyText}' for content {editionConfig.ContentID}");
+                Title.SetText(editionConfig.Title);
+            }
 
             Flag.sprite = editionConfig.LearningLanguageConfig.FlagIcon;
 
@@ -72,23 +81,13 @@ namespace Antura.UI
             LevelLabel.text = LevelText;
         }
 
-        public LocalizationDataId LocKey
-        {
-            get
-            {
-                var locKeyText = "";
-                if (Content.LearnMethod.Method == LearnMethod.DiscoverCountry)
-                {
-                    locKeyText = Content.Title;
-                }
-                else
-                {
-                    locKeyText = Content.LearnMethod.LearningContentButtonKey(Content.LearningLanguage);
-                }
-                var locKey = Enum.Parse<LocalizationDataId>(locKeyText, true);
-                return locKey;
-            }
-        }
+        private string LocKeyText => Content.LearnMethod.Method == LearnMethod.DiscoverCountry
+            ? Content.Title
+            : Content.LearnMethod.LearningContentButtonKey(Content.LearningLanguage);
+
+        public LocalizationDataId LocKey => Enum.Parse<LocalizationDataId>(LocKeyText, true);
+
+        public bool TryGetLocKey(out LocalizationDataId locKey) => Enum.TryParse(LocKeyText, true, out locKey);
 
         public void OnClick()
         {

@@ -33,8 +33,7 @@ namespace Antura.Utilities
             if (I == this)
             {
                 Finalise();
-                // Generic classes can't use [RuntimeInitializeOnLoadMethod]: clear the static here
-                // so it doesn't survive into the next Play Mode session (domain reload disabled).
+                // reset for domain reload off
                 I = null;
             }
         }

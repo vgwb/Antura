@@ -665,6 +665,7 @@ namespace Antura.Database
         Discover_Country_Intro = 743,
         Discover_Poland = 744,
         UI_Assessment_Skip = 745,
+        Discover_Europe = 746,
     }
 }
 
